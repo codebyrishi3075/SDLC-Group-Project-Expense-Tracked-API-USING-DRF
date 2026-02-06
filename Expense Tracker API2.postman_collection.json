@@ -1,0 +1,1345 @@
+{
+  "info": {
+    "_postman_id": "464e0aaf-cf33-48fe-9343-1a4be53d80ec",
+    "name": "Expense Tracker API2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "50928281",
+    "_collection_link": "https://go.postman.co/collection/50928281-464e0aaf-cf33-48fe-9343-1a4be53d80ec?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Password RESET",
+          "item": [
+            {
+              "name": "Password Reset Request",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"rishikeshkumarssm55@gmail.com\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:8000/api/account/password-reset/request/",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "account",
+                    "password-reset",
+                    "request",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Verify OTP",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"rishikeshkumarssm55@gmail.com\",\r\n  \"otp\": \"649678\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "localhost:8000/api/account/password-reset/verify-otp/",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "account",
+                    "password-reset",
+                    "verify-otp",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Confirm Password",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwMDc5MjY1LCJpYXQiOjE3NzAwNzgzNjUsImp0aSI6IjJmYmQ2NmEwZGYxZjRkZTJiN2NjNTBiNTRjZjA2NDE5IiwidXNlcl9pZCI6MX0.hsKrlOhX6BZs11T_-CPi8WxXVwt9bUDZzJLcn8JDRvo",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"rishikeshkumarssm55@gmail.com\",\r\n  \"new_password\": \"NewStrong@123\"\r\n}\r\n"
+                },
+                "url": {
+                  "raw": "localhost:8000/api/account/password-reset/confirm/",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "account",
+                    "password-reset",
+                    "confirm",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Profile Picture",
+          "item": [
+            {
+              "name": "Profile Update",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODA5ODMwLCJpYXQiOjE3NzAyMDUwMzAsImp0aSI6IjMwOWE5NTAwYzE0MjQ4YjBhY2MzNTBkNmJhY2M4ODRhIiwidXNlcl9pZCI6MX0.mb36uVtuZprbgi8dEXiZ78BSDkjz1aP5gWJhVIZahBI",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "first_name",
+                      "value": "Rishikesh",
+                      "type": "text",
+                      "uuid": "1936d730-9e6f-4668-adea-35688a41a60d"
+                    },
+                    {
+                      "key": "last_name",
+                      "value": "Kumar Gupta",
+                      "type": "text",
+                      "uuid": "6c43d319-37a4-41e4-9aa2-0c724a3db97a"
+                    },
+                    {
+                      "key": "username",
+                      "value": "rishikeshkr",
+                      "type": "text",
+                      "uuid": "8aae3f33-a7c9-487c-86e3-3d875898ee0f"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "localhost:8000/api/account/profile/update/",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "account",
+                    "profile",
+                    "update",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "UPLOAD PROFILE PICTURE",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODA5ODMwLCJpYXQiOjE3NzAyMDUwMzAsImp0aSI6IjMwOWE5NTAwYzE0MjQ4YjBhY2MzNTBkNmJhY2M4ODRhIiwidXNlcl9pZCI6MX0.mb36uVtuZprbgi8dEXiZ78BSDkjz1aP5gWJhVIZahBI",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "multipart/form-data",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "profile_image",
+                      "type": "file",
+                      "uuid": "5db89256-0363-4ad5-bdee-304c1198312e",
+                      "src": "postman-cloud:///1f101b5e-f8e1-4310-a283-b0ab2b10c853"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "localhost:8000/api/account/profile/avatar/",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "account",
+                    "profile",
+                    "avatar",
+                    ""
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "full_name",
+                  "value": "Rishikesh Kumar",
+                  "type": "text",
+                  "uuid": "72729d70-f8f4-4ab7-ab98-10d32f9d22a9"
+                },
+                {
+                  "key": "email",
+                  "value": "rishikeshkumarssm55@gmail.com",
+                  "type": "text",
+                  "uuid": "c90b859b-d7fd-49c2-a8fc-b86db7dc12b0"
+                },
+                {
+                  "key": "username",
+                  "value": "rishikeshkumarssm55",
+                  "type": "text",
+                  "uuid": "94d2af48-4a7f-4871-b087-b85a545fc86c"
+                },
+                {
+                  "key": "password",
+                  "value": "Qwerty@123",
+                  "type": "text",
+                  "uuid": "0b636253-3dfe-43b9-9c72-5b66c578aa7b"
+                },
+                {
+                  "key": "confirm_password",
+                  "value": "Qwerty@123",
+                  "type": "text",
+                  "uuid": "f54b28cd-8d65-44ae-a899-4f6cde32315e"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/account/register/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "account",
+                "register",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify User OTP",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "email",
+                  "value": "rishikeshkumarssm55@gmail.com",
+                  "type": "text",
+                  "uuid": "047926d6-74cc-464c-832e-4e2bdb6cbe2f"
+                },
+                {
+                  "key": "otp",
+                  "value": "590425",
+                  "type": "text",
+                  "uuid": "33485aea-ac0b-484d-8805-d1a6f0b1f1b8"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/account/verify-otp/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "account",
+                "verify-otp",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "localhost:8000/api/account/login/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "account",
+                "login",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User Profile",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODA5ODMwLCJpYXQiOjE3NzAyMDUwMzAsImp0aSI6IjMwOWE5NTAwYzE0MjQ4YjBhY2MzNTBkNmJhY2M4ODRhIiwidXNlcl9pZCI6MX0.mb36uVtuZprbgi8dEXiZ78BSDkjz1aP5gWJhVIZahBI",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "localhost:8000/api/account/profile/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "account",
+                "profile",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Settings",
+      "item": [
+        {
+          "name": "GET User Settings",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"rishikeshkumarssm55@gmail.com\",\r\n  \"new_password\": \"NewStrong@123\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "localhost:8000/api/usersettings/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "usersettings",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update User Settings",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "currency",
+                  "value": "INR",
+                  "type": "text",
+                  "uuid": "a1697ece-9a47-4a5d-a7dd-c05b4cde9260"
+                },
+                {
+                  "key": "monthly_budget_limit",
+                  "value": "50000",
+                  "type": "text",
+                  "uuid": "e5abba53-99c1-4721-ab65-73a1da4f4666"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/usersettings/update/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "usersettings",
+                "update",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Budget Category",
+      "item": [
+        {
+          "name": "Create Budgets Category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Delete This Budget Test",
+                  "type": "text",
+                  "uuid": "3cf001f7-4b0a-4712-aa19-defe0a6cce3f"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/create/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "create",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Of Budgets Category",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Investment Budget\"\r\n}"
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Budgets Cetegory",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Personal Care & Entertainment",
+                  "type": "text",
+                  "uuid": "96d8a179-c197-45db-8599-87a64abeed21"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/update/7/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "update",
+                "7",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Budget Category",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Saving Budget\"\r\n}"
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/delete/11/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "delete",
+                "11",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Budget Utilization",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"category\": 5,\r\n  \"month\": \"2026-02-01\",\r\n  \"amount\": 7500\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/budgets/utilization/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "budgets",
+                "utilization",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Expenses",
+      "item": [
+        {
+          "name": "Search Expenses",
+          "item": [
+            {
+              "name": "Filter By Category Expense",
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                    "type": "text"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": []
+                },
+                "url": {
+                  "raw": "localhost:8000/api/expenses/?category=9",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "expenses",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "category",
+                      "value": "9"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Date range Filter Expense",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8000/api/expenses/?from=2026-02-01&to=2026-02-28",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "expenses",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "from",
+                      "value": "2026-02-01"
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-02-28"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Combined filters (REAL-WORLD)",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8000/api/expenses/?search=&category=&from=2025-02-01&to=2026-02-28&page=1",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "expenses",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": ""
+                    },
+                    {
+                      "key": "category",
+                      "value": ""
+                    },
+                    {
+                      "key": "from",
+                      "value": "2025-02-01"
+                    },
+                    {
+                      "key": "to",
+                      "value": "2026-02-28"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Search Expense",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "localhost:8000/api/expenses/?search=visit",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "expenses",
+                    ""
+                  ],
+                  "query": [
+                    {
+                      "key": "search",
+                      "value": "visit"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Create Expense",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category",
+                  "value": "3",
+                  "type": "text",
+                  "uuid": "2b39c8c0-5029-4e1b-8fcc-0da0274a175c"
+                },
+                {
+                  "key": "amount",
+                  "value": "2500",
+                  "type": "text",
+                  "uuid": "d8bfdace-faa9-4933-9a39-b35ffbc289d4"
+                },
+                {
+                  "key": "notes",
+                  "value": "Weekend Party",
+                  "type": "text",
+                  "uuid": "6093c460-a62d-4ed8-92b5-edcbc1154f00"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-02-22",
+                  "type": "text",
+                  "uuid": "4c09a1b7-da58-45fc-a4c7-e26363ea25fd"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/expenses/create/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "expenses",
+                "create",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Expense",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"amount\":10000,\r\n  \"category\": 3,\r\n  \"notes\": \"Tour to Paris\",\r\n  \"date\": \"2026-02-03\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "localhost:8000/api/expenses/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "expenses",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Expense",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "amount",
+                  "value": "2500",
+                  "type": "text"
+                },
+                {
+                  "key": "notes",
+                  "value": "Weekend Trip",
+                  "type": "text"
+                },
+                {
+                  "key": "date",
+                  "value": "2026-02-22",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/expenses/update/19/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "expenses",
+                "update",
+                "19",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete expense",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"amount\":5000,\r\n  \"category\": 3,\r\n  \"notes\": \"Tour to Dublin\",\r\n  \"date\": \"2026-02-03\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "localhost:8000/api/expenses/delete/20/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "expenses",
+                "delete",
+                "20",
+                ""
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Budget Limit Monthly",
+      "item": [
+        {
+          "name": "Get Budget Limit Monthly",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/budgets/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "budgets",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Budget Limit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "category",
+                  "value": "3",
+                  "type": "text"
+                },
+                {
+                  "key": "month",
+                  "value": "2026-02-01",
+                  "type": "text"
+                },
+                {
+                  "key": "amount",
+                  "value": "4000",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/budgets/create/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "budgets",
+                "create",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Budget Limit Update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "amount",
+                  "value": "2500",
+                  "type": "text",
+                  "uuid": "5ab6db3e-9fed-4f5c-9c47-4eea67afa8e6"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/budgets/20/update/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "budgets",
+                "20",
+                "update",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Budget Limmit",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"amount\": 4000\r\n}"
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/budgets/20/delete/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "budgets",
+                "20",
+                "delete",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Utilization",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": []
+            },
+            "url": {
+              "raw": "localhost:8000/api/budgets/budgets/utilization/?month=2026-02",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "budgets",
+                "budgets",
+                "utilization",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2026-02"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User Dashboard",
+      "item": [
+        {
+          "name": "Dashboard Summary",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            },
+            "url": {
+              "raw": "localhost:8000/api/dashboard/",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "dashboard",
+                ""
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Month view Summary",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "month",
+                  "value": "2026-02",
+                  "type": "text",
+                  "uuid": "daa1e179-1024-4d9d-bb15-57961b8abf84"
+                }
+              ]
+            },
+            "url": {
+              "raw": "localhost:8000/api/dashboard/?month=2026-02",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "dashboard",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2026-02"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Custom range Summary",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcwODU4OTYwLCJpYXQiOjE3NzAyNTQxNjAsImp0aSI6IjQwNzFiZjZlNjU1NjQ2Y2FhM2JlMmY1ZDdlNDVlMDBkIiwidXNlcl9pZCI6MX0.tk7Nw2F4U_Zv-TnJTUeAbMihq3Zhhs0WiDdjYvJRQ0U",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "localhost:8000/api/dashboard/?from=2026-02-01&to=2026-02-28",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "dashboard",
+                ""
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-02-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-02-28"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
